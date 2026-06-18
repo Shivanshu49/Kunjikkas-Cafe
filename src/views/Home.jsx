@@ -1,3 +1,5 @@
+'use client'
+
 import Page from '../components/layout/Page.jsx'
 import Hero from '../components/home/Hero.jsx'
 import SpecialtiesMarquee from '../components/home/SpecialtiesMarquee.jsx'

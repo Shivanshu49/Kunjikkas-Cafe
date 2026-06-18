@@ -1,3 +1,5 @@
+'use client'
+
 import { motion } from 'framer-motion'
 import { Flame, Leaf, ChefHat, Heart, ArrowRight, Quote } from 'lucide-react'
 import { fadeUp, scaleIn, stagger, viewportOnce } from '../lib/motion.js'

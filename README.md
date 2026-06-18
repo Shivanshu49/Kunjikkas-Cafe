@@ -6,8 +6,8 @@
 
 A modern, premium, fully responsive website for **Kunjikkas Cafe**, an authentic Malabar café in **Al Karama, Dubai**. Slow‑cooked biryani, fresh‑pressed juices, traditional breakfast and the karak chai you grew up with.
 
+![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
 ![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-0055FF?logo=framer&logoColor=white)
 ![Accessibility](https://img.shields.io/badge/A11y-WCAG_AA-1B6B5B)
@@ -24,17 +24,17 @@ A modern, premium, fully responsive website for **Kunjikkas Cafe**, an authentic
 
 ## ✨ Overview
 
-The entire visual identity is drawn from the café's logo — **deep pine‑teal on warm ivory**, with a **Malabar‑gold** accent, editorial **Fraunces** display type paired with the friendly rounded **Nunito**, and recurring **arch + diamond** motifs with a soft film grain. The result is warm, premium and unmistakably Malabar — not a generic template.
+Built with the **Next.js App Router** — every page is statically pre‑rendered for fast loads and great SEO, with rich client‑side interactivity on top. The visual identity is drawn straight from the café's logo: **deep pine‑teal on warm ivory**, with a **Malabar‑gold** accent, editorial **Fraunces** display type paired with the friendly rounded **Nunito**, and recurring **arch + diamond** motifs over a soft film grain. Warm, premium and unmistakably Malabar — not a generic template.
 
 ## 🍽️ Features
 
-- **Five pages + a branded 404** — Home, Menu, Gallery, About, Contact
+- **Five routes + a branded 404** — Home, Menu, Gallery, About, Contact
 - **Floating, scroll‑aware navbar** that melts into a glassy cream pill on scroll, with a full‑screen animated mobile menu
 - **Accessible lightbox gallery** — filterable masonry of every photo & video, keyboard + swipe navigation, thumbnail strip, inline video playback
 - **Zoomable menu** — the café's *real* menu board, with wheel / pinch / drag‑to‑pan zoom
 - **A real, structured menu** — Malabar dishes grouped by category with prices in **Dhs (AED)**, transcribed from the in‑store board
-- **Smooth, tasteful motion** — staggered scroll reveals, page transitions, a specialties marquee and an ambient reel — all respecting `prefers‑reduced‑motion`
-- **Built for production** — route‑based code‑splitting, self‑hosted fonts, lazy media with explicit dimensions (no layout shift), per‑route SEO + Open Graph
+- **Smooth, tasteful motion** — page‑enter transitions, staggered scroll reveals, a specialties marquee and an ambient reel — all respecting `prefers‑reduced‑motion`
+- **Built for production** — static pre‑rendering (SSG), per‑route SEO via the **Metadata API** + Open Graph, automatic code‑splitting, self‑hosted fonts, lazy media with explicit dimensions (no layout shift)
 - **Accessible by default** — skip link, focus‑visible rings, focus‑trapped modals & menu, ARIA, AA contrast, semantic landmarks
 
 ## 📸 Screenshots
@@ -53,24 +53,24 @@ The entire visual identity is drawn from the café's logo — **deep pine‑teal
 # install dependencies
 npm install
 
-# start the dev server  → http://localhost:5173
+# start the dev server  → http://localhost:3000
 npm run dev
 
-# production build       → dist/
+# production build (static pre-render)
 npm run build
 
-# preview the build locally
-npm run preview
+# serve the production build
+npm run start
 ```
 
-> Requires Node 18+ (built and tested on Node 24).
+> Requires Node 18.18+ (built and tested on Node 24).
 
 ## 🛠️ Tech stack
 
 | | |
 | --- | --- |
-| **Framework** | React 18 + React Router 6 |
-| **Build** | Vite 5 (manual vendor chunks, route code‑splitting) |
+| **Framework** | Next.js 14 (App Router, React Server Components) |
+| **UI** | React 18 |
 | **Styling** | Tailwind CSS 3 with a custom token system |
 | **Motion** | Framer Motion 11 |
 | **Icons** | lucide‑react |
@@ -90,21 +90,20 @@ Media lives in [`public/media/`](public/media) (`brand/`, `food/`, `posters/`, `
 
 ```
 src/
+  app/          # App Router — layout.jsx, route segments (page.jsx) with
+                # per-route metadata, not-found.jsx, loading.jsx, globals.css
+  views/        # the page UIs (client components) composed by each route
   data/         # site.js, menu.js, gallery.js   ← edit content here
   lib/          # shared Framer Motion variants
   components/
-    layout/     # Navbar · Footer · Layout · Page (SEO + transition) · ScrollToTop
-    ui/         # Button · SectionHeading · ArchFrame · Divider · DiamondMark
-                # Reveal · Grain · Marquee · Lightbox · ZoomableImage · MediaCard · DishCard · PageHero
-    home/       # Home page sections
-  pages/        # Home · Menu · Gallery · About · Contact · NotFound
+    layout/     # Navbar · Footer · Page (page-enter transition)
+    ui/         # Button · SectionHeading · ArchFrame · Divider · DiamondMark · Reveal
+                # Grain · Marquee · Lightbox · ZoomableImage · MediaCard · DishCard · PageHero · PageLoader
 ```
 
 ## 📦 Deploy
 
-The site is a static build — deploy the `dist/` output (or connect the repo) to any static host:
-
-- **Vercel / Netlify / Cloudflare Pages** — framework preset **Vite**, build command `npm run build`, output directory `dist`.
+Zero‑config on **[Vercel](https://vercel.com)** — import the repo and it just works (framework auto‑detected as Next.js). Also deployable to Netlify, Cloudflare Pages, or any Node host via `npm run build` + `npm run start`.
 
 ## 🙏 Credits
 

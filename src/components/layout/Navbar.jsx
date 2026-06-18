@@ -1,5 +1,8 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
-import { NavLink, Link, useLocation } from 'react-router-dom'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu as MenuIcon, X, Phone, Instagram } from 'lucide-react'
 import { nav, brand, contact } from '../../data/site.js'
@@ -8,7 +11,7 @@ import DiamondMark from '../ui/DiamondMark.jsx'
 function Brand({ light, onClick }) {
   return (
     <Link
-      to="/"
+      href="/"
       onClick={onClick}
       className="group flex items-center gap-3"
       aria-label={`${brand.name} — home`}
@@ -48,9 +51,12 @@ function Brand({ light, onClick }) {
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const { pathname } = useLocation()
+  const pathname = usePathname()
   const closeBtnRef = useRef(null)
   const overlayRef = useRef(null)
+
+  const isActive = (to) =>
+    to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`)
 
   // Scroll state → switch between transparent (over hero) and solid pill
   useEffect(() => {
@@ -115,32 +121,27 @@ export default function Navbar() {
 
         {/* Desktop links */}
         <ul className="hidden items-center gap-1 lg:flex">
-          {nav.map((item) => (
-            <li key={item.to}>
-              <NavLink
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) =>
-                  `group relative rounded-full px-4 py-2 text-sm font-bold transition-colors duration-200 ${
-                    light
-                      ? 'text-cream-100/90 hover:text-cream-50'
-                      : 'text-ink-soft hover:text-teal-700'
-                  } ${isActive ? (light ? '!text-cream-50' : '!text-teal-700') : ''}`
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    {item.label}
-                    <span
-                      className={`absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-gold-500 transition-all duration-300 ${
-                        isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-60'
-                      }`}
-                    />
-                  </>
-                )}
-              </NavLink>
-            </li>
-          ))}
+          {nav.map((item) => {
+            const active = isActive(item.to)
+            return (
+              <li key={item.to}>
+                <Link
+                  href={item.to}
+                  aria-current={active ? 'page' : undefined}
+                  className={`group relative rounded-full px-4 py-2 text-sm font-bold transition-colors duration-200 ${
+                    light ? 'text-cream-100/90 hover:text-cream-50' : 'text-ink-soft hover:text-teal-700'
+                  } ${active ? (light ? '!text-cream-50' : '!text-teal-700') : ''}`}
+                >
+                  {item.label}
+                  <span
+                    className={`absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-gold-500 transition-all duration-300 ${
+                      active ? 'opacity-100' : 'opacity-0 group-hover:opacity-60'
+                    }`}
+                  />
+                </Link>
+              </li>
+            )
+          })}
         </ul>
 
         {/* Desktop CTA */}
@@ -154,10 +155,7 @@ export default function Navbar() {
             <Phone className="h-4 w-4" />
             <span className="hidden xl:inline">{contact.phoneDisplay}</span>
           </a>
-          <Link
-            to="/menu"
-            className={`btn ${light ? 'btn-gold' : 'btn-primary'} !px-5 !py-2.5`}
-          >
+          <Link href="/menu" className={`btn ${light ? 'btn-gold' : 'btn-primary'} !px-5 !py-2.5`}>
             View Menu
           </Link>
         </div>
@@ -209,27 +207,26 @@ export default function Navbar() {
               variants={{ show: { transition: { staggerChildren: 0.07, delayChildren: 0.12 } } }}
               className="flex flex-1 flex-col justify-center gap-2 px-7"
             >
-              {nav.map((item, i) => (
-                <motion.li
-                  key={item.to}
-                  variants={{ hidden: { opacity: 0, x: -24 }, show: { opacity: 1, x: 0 } }}
-                >
-                  <NavLink
-                    to={item.to}
-                    end={item.to === '/'}
-                    className={({ isActive }) =>
-                      `flex items-baseline gap-4 py-2 font-display text-4xl font-semibold transition-colors sm:text-5xl ${
-                        isActive ? 'text-gold-400' : 'text-cream-50 hover:text-gold-300'
-                      }`
-                    }
+              {nav.map((item, i) => {
+                const active = isActive(item.to)
+                return (
+                  <motion.li
+                    key={item.to}
+                    variants={{ hidden: { opacity: 0, x: -24 }, show: { opacity: 1, x: 0 } }}
                   >
-                    <span className="text-sm font-sans font-bold text-cream-100/40">
-                      0{i + 1}
-                    </span>
-                    {item.label}
-                  </NavLink>
-                </motion.li>
-              ))}
+                    <Link
+                      href={item.to}
+                      aria-current={active ? 'page' : undefined}
+                      className={`flex items-baseline gap-4 py-2 font-display text-4xl font-semibold transition-colors sm:text-5xl ${
+                        active ? 'text-gold-400' : 'text-cream-50 hover:text-gold-300'
+                      }`}
+                    >
+                      <span className="text-sm font-sans font-bold text-cream-100/40">0{i + 1}</span>
+                      {item.label}
+                    </Link>
+                  </motion.li>
+                )
+              })}
             </motion.ul>
 
             <div className="space-y-4 px-7 pb-10">

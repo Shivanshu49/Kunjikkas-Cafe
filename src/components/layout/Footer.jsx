@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import { MapPin, Phone, Mail, Clock, Instagram, MessageCircle } from 'lucide-react'
 import { brand, nav, contact, hours } from '../../data/site.js'
 import DiamondMark from '../ui/DiamondMark.jsx'
@@ -68,7 +68,7 @@ export default function Footer() {
             {nav.map((item) => (
               <li key={item.to}>
                 <Link
-                  to={item.to}
+                  href={item.to}
                   className="text-sm font-semibold text-cream-100/80 transition-colors hover:text-gold-300"
                 >
                   {item.label}

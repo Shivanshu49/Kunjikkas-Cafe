@@ -1,3 +1,5 @@
+'use client'
+
 import { motion } from 'framer-motion'
 import { Home as HomeIcon, UtensilsCrossed } from 'lucide-react'
 import { fadeUp, scaleIn, stagger } from '../lib/motion.js'

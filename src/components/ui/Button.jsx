@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 
 const VARIANTS = {
   primary: 'btn-primary',
@@ -8,7 +8,7 @@ const VARIANTS = {
 }
 
 /* Renders the right element for the context:
-   - `to`   → react-router <Link>
+   - `to`   → next/link <Link>
    - `href` → external <a>
    - else   → <button>
 */
@@ -24,7 +24,7 @@ export default function Button({
 
   if (to) {
     return (
-      <Link to={to} className={cls} {...rest}>
+      <Link href={to} className={cls} {...rest}>
         {children}
       </Link>
     )
