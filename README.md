@@ -8,6 +8,7 @@ A modern, premium, fully responsive website for **Kunjikkas Cafe**, an authentic
 
 ![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
 ![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-0055FF?logo=framer&logoColor=white)
 ![Accessibility](https://img.shields.io/badge/A11y-WCAG_AA-1B6B5B)
@@ -70,6 +71,7 @@ npm run start
 | | |
 | --- | --- |
 | **Framework** | Next.js 14 (App Router, React Server Components) |
+| **Language** | TypeScript 6 (strict mode) |
 | **UI** | React 18 |
 | **Styling** | Tailwind CSS 3 with a custom token system |
 | **Motion** | Framer Motion 11 |
@@ -80,9 +82,9 @@ npm run start
 
 All copy, prices and contact details live in **one place** — [`src/data/`](src/data):
 
-- **`site.js`** — brand, navigation, contact, hours, values, stats. Real details (Al Karama Dubai · 054 244 5588 · [@kunjikkascafe](https://www.instagram.com/kunjikkascafe/)) are baked in. The only placeholders are marked **`EDIT‑ME`**: the café's email, exact street address and opening hours.
-- **`menu.js`** — every dish, grouped by category, with **Dhs (AED)** prices transcribed from the menu board (shown zoomable on the Menu page). Beverage/snack prices are indicative — confirm and edit freely.
-- **`gallery.js`** — every photo & video with captions and filter categories.
+- **`site.ts`** — brand, navigation, contact, hours, values, stats. Real details (Al Karama Dubai · 054 244 5588 · [@kunjikkascafe](https://www.instagram.com/kunjikkascafe/)) are baked in. The only placeholders are marked **`EDIT‑ME`**: the café's email, exact street address and opening hours.
+- **`menu.ts`** — every dish, grouped by category, with **Dhs (AED)** prices transcribed from the menu board (shown zoomable on the Menu page). Beverage/snack prices are indicative — confirm and edit freely.
+- **`gallery.ts`** — every photo & video with captions and filter categories.
 
 Media lives in [`public/media/`](public/media) (`brand/`, `food/`, `posters/`, `menu/`, `videos/`).
 
@@ -90,10 +92,10 @@ Media lives in [`public/media/`](public/media) (`brand/`, `food/`, `posters/`, `
 
 ```
 src/
-  app/          # App Router — layout.jsx, route segments (page.jsx) with
-                # per-route metadata, not-found.jsx, loading.jsx, globals.css
+  app/          # App Router — layout.tsx, route segments (page.tsx) with
+                # per-route metadata, not-found.tsx, loading.tsx, globals.css
   views/        # the page UIs (client components) composed by each route
-  data/         # site.js, menu.js, gallery.js   ← edit content here
+  data/         # site.ts, menu.ts, gallery.ts   ← edit content here (typed)
   lib/          # shared Framer Motion variants
   components/
     layout/     # Navbar · Footer · Page (page-enter transition)
